@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ artigo.titulo }} | Jornal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #D4AF37;
+        }
+
+        .btn-back {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            border-color: #D4AF37;
+            color: #D4AF37;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 120px 2rem 4rem;
+        }
+
+        .artigo-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .artigo-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .meta {
+            display: flex;
+            gap: 2rem;
+            color: #888;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .meta i {
+            color: #D4AF37;
+            margin-right: 5px;
+        }
+
+        .artigo-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 3rem;
+        }
+
+        .artigo-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .comentarios-box {
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding-top: 3rem;
+            text-align: center;
+        }
+
+        .btn-comentarios {
+            background: transparent;
+            color: #D4AF37;
+            padding: 1rem 2rem;
+            border: 1px solid #D4AF37;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-comentarios:hover {
+            background: #D4AF37;
+            color: #000000;
+        }
+
+        .footer {
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            color: #444;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .gold {
+            color: #D4AF37;
+        }
+
+        @media (max-width: 768px) {
+            .artigo-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                JORNAL<span>.</span>
+            </div>
+            <a href="{% url 'noticias:lista_artigos' %}" class="btn-back">
+                <i class="fas fa-arrow-left"></i>
+                VOLTAR
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="artigo-header">
+            <h1>{{ artigo.titulo }}</h1>
+            <div class="meta">
+                <span><i class="far fa-calendar-alt"></i> {{ artigo.data_publicacao|date:"d/m/Y" }}</span>
+                <span><i class="far fa-clock"></i> {{ artigo.data_publicacao|date:"H:i" }}</span>
+                <span><i class="far fa-comment"></i> {{ artigo.comentarios.count }} COMENTÁRIOS</span>
+            </div>
+        </div>
+
+        <div class="artigo-content">
+            {{ artigo.corpo|linebreaks }}
+        </div>
+
+        <div class="comentarios-box">
+            <a href="{% url 'noticias:comentarios' artigo.id %}" class="btn-comentarios">
+                <i class="fas fa-comment-dots"></i>
+                ADICIONAR COMENTÁRIO
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>JORNAL<span class="gold">.</span> — EDIÇÃO 2026</p>
+    </footer>
+</body>
+</html>

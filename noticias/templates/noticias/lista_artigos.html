@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornal | Início</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #D4AF37;
+        }
+
+        .logo i {
+            color: #D4AF37;
+            margin-right: 8px;
+        }
+
+        .admin-btn {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-btn:hover {
+            border-color: #D4AF37;
+            color: #D4AF37;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 2rem 4rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #D4AF37;
+        }
+
+        .hero p {
+            color: #888;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        /* Grid */
+        .artigos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2px;
+            background: #111;
+            border: 1px solid #1a1a1a;
+        }
+
+        /* Card */
+        .artigo-card {
+            background: #0a0a0a;
+            padding: 2rem;
+            transition: all 0.3s;
+            border-bottom: 1px solid #1a1a1a;
+            border-right: 1px solid #1a1a1a;
+            text-decoration: none;
+            display: block;
+        }
+
+        .artigo-card:hover {
+            background: #111;
+            transform: translateY(-2px);
+        }
+
+        .artigo-card:hover .card-title {
+            color: #D4AF37;
+        }
+
+        .card-date {
+            font-size: 0.75rem;
+            color: #D4AF37;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-date i {
+            font-size: 0.7rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            transition: color 0.3s;
+            color: #fff;
+        }
+
+        .card-excerpt {
+            color: #666;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            color: #D4AF37;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            color: #444;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .footer .gold {
+            color: #D4AF37;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            color: #444;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #D4AF37;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .artigos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 100px 1rem 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .artigo-card {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-newspaper"></i>
+                JORNAL<span>.</span>
+            </div>
+            <a href="/admin/" class="admin-btn">
+                <i class="fas fa-user"></i>
+                ADMIN
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>ÚLTIMAS <span>NOTÍCIAS</span></h1>
+            <p>EDIÇÃO DIGITAL • 2026</p>
+        </div>
+
+        <div class="artigos-grid">
+            {% for artigo in artigos %}
+            <a href="{% url 'noticias:artigo_detalhe' artigo.id %}" class="artigo-card">
+                <div class="card-date">
+                    <i class="far fa-calendar-alt"></i>
+                    {{ artigo.data_publicacao|date:"d/m/Y" }}
+                    <i class="far fa-clock"></i>
+                    {{ artigo.data_publicacao|date:"H:i" }}
+                </div>
+                <h2 class="card-title">{{ artigo.titulo }}</h2>
+                <p class="card-excerpt">{{ artigo.corpo|truncatewords:15|linebreaks }}</p>
+                <span class="read-more">
+                    LER MAIS 
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+            </a>
+            {% empty %}
+            <div class="empty-state" style="grid-column: 1/-1;">
+                <i class="fas fa-inbox"></i>
+                <p>NENHUM ARTIGO PUBLICADO</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>JORNAL<span class="gold">.</span> — TODOS OS DIREITOS RESERVADOS</p>
+        <p style="margin-top: 0.5rem;">DESENVOLVIDO COM <span class="gold">DJANGO</span></p>
+    </footer>
+</body>
+</html>

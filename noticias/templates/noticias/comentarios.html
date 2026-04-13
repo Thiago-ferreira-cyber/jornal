@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comentários | {{ artigo.titulo }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #D4AF37;
+        }
+
+        .btn-back {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            border-color: #D4AF37;
+            color: #D4AF37;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 120px 2rem 4rem;
+        }
+
+        .artigo-title {
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .artigo-title h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+
+        .artigo-title h2 span {
+            color: #D4AF37;
+        }
+
+        /* Formulário */
+        .form-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+        }
+
+        .form-section h3 {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            color: #D4AF37;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            background: #111;
+            border: 1px solid #222;
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #D4AF37;
+        }
+
+        button {
+            background: transparent;
+            color: #D4AF37;
+            padding: 0.8rem 2rem;
+            border: 1px solid #D4AF37;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #D4AF37;
+            color: #000000;
+        }
+
+        /* Lista de comentários */
+        .comments-section h3 {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            color: #D4AF37;
+        }
+
+        .comment {
+            padding: 1.5rem;
+            background: #0a0a0a;
+            border-left: 2px solid #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        .comment-text {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .comment-date {
+            color: #555;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+        }
+
+        .comment-date i {
+            margin-right: 5px;
+        }
+
+        .empty-comments {
+            text-align: center;
+            padding: 3rem;
+            color: #444;
+        }
+
+        .empty-comments i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #D4AF37;
+        }
+
+        .footer {
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            color: #444;
+            font-size: 0.8rem;
+        }
+
+        .gold {
+            color: #D4AF37;
+        }
+
+        @media (max-width: 768px) {
+            .form-section, .comment {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                JORNAL<span>.</span>
+            </div>
+            <a href="{% url 'noticias:artigo_detalhe' artigo.id %}" class="btn-back">
+                <i class="fas fa-arrow-left"></i>
+                VOLTAR
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="artigo-title">
+            <h2>DISCUSSÃO: <span>{{ artigo.titulo }}</span></h2>
+        </div>
+
+        <div class="form-section">
+            <h3><i class="fas fa-pen"></i> NOVO COMENTÁRIO</h3>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    {{ form.texto }}
+                </div>
+                <button type="submit">
+                    PUBLICAR <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="comments-section">
+            <h3><i class="fas fa-comments"></i> COMENTÁRIOS ({{ comentarios|length }})</h3>
+            
+            {% for comentario in comentarios %}
+            <div class="comment">
+                <div class="comment-text">
+                    {{ comentario.texto|linebreaks }}
+                </div>
+                <div class="comment-date">
+                    <i class="far fa-clock"></i> {{ comentario.data_criacao|date:"d/m/Y H:i" }}
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-comments">
+                <i class="fas fa-comment-slash"></i>
+                <p>NENHUM COMENTÁRIO AINDA</p>
+                <p style="font-size: 0.8rem; margin-top: 0.5rem;">SEJA O PRIMEIRO A COMENTAR</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>JORNAL<span class="gold">.</span> — PARTICIpe DA DISCUSSÃO</p>
+    </footer>
+</body>
+</html>
